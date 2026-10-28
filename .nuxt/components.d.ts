@@ -14,6 +14,7 @@ type HydrationStrategies = {
 type LazyComponent<T> = DefineComponent<HydrationStrategies, {}, {}, {}, {}, {}, {}, { hydrated: () => void }> & T
 
 
+export const ElementsBouquetCarousel: typeof import("../components/elements/BouquetCarousel.vue")['default']
 export const ElementsBrandLogo: typeof import("../components/elements/BrandLogo.vue")['default']
 export const ElementsCandleCustomizerFrame: typeof import("../components/elements/CandleCustomizerFrame.vue")['default']
 export const ElementsCartSummary: typeof import("../components/elements/CartSummary.vue")['default']
@@ -46,6 +47,7 @@ export const Head: typeof import("../node_modules/nuxt/dist/head/runtime/compone
 export const Html: typeof import("../node_modules/nuxt/dist/head/runtime/components")['Html']
 export const Body: typeof import("../node_modules/nuxt/dist/head/runtime/components")['Body']
 export const NuxtIsland: typeof import("../node_modules/nuxt/dist/app/components/nuxt-island")['default']
+export const LazyElementsBouquetCarousel: LazyComponent<typeof import("../components/elements/BouquetCarousel.vue")['default']>
 export const LazyElementsBrandLogo: LazyComponent<typeof import("../components/elements/BrandLogo.vue")['default']>
 export const LazyElementsCandleCustomizerFrame: LazyComponent<typeof import("../components/elements/CandleCustomizerFrame.vue")['default']>
 export const LazyElementsCartSummary: LazyComponent<typeof import("../components/elements/CartSummary.vue")['default']>

@@ -466,7 +466,7 @@ const _routes = [
   {
     name: "index",
     path: "/",
-    component: () => import("./_nuxt/index--VhRM2HG.js")
+    component: () => import("./_nuxt/index-3qqFWfBt.js")
   },
   {
     name: "veladetail",

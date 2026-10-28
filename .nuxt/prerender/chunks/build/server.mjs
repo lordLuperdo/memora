@@ -487,7 +487,7 @@ const _routes = [
   {
     name: "index",
     path: "/",
-    component: () => import('./index--VhRM2HG.mjs')
+    component: () => import('./index-3qqFWfBt.mjs')
   },
   {
     name: "veladetail",

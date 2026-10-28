@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { UseDataEstore } from '~/store/store'
 import { useEssenceStore } from '~/store/data'
 import { storeToRefs } from 'pinia'
@@ -7,6 +7,7 @@ import EssenceCard from '~/components/elements/EssenceCard.vue'
 import FloatingCartPopup from '~/components/elements/FloatingCartPopup.vue'
 import OfferCard from '~/components/elements/OfferCard.vue'
 import PersonalizerCard from '~/components/elements/PersonalizerCard.vue'
+import BouquetCarousel from '~/components/elements/BouquetCarousel.vue'
 
 
 const store = UseDataEstore()
@@ -52,6 +53,8 @@ const agregarOferta = () => {
         </div>
       </div>
     </section>
+
+    <BouquetCarousel />
 
     <section id="personaliza" class="-mt-px bg-[#F0FAFF] px-4 md:px-8 md:py-12 lg:px-12 lg:py-16">
         <PersonalizerCard />
@@ -102,3 +105,4 @@ const agregarOferta = () => {
     </section>
   </main>
 </template>
+
