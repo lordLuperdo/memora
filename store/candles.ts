@@ -1,3 +1,5 @@
+import { illustratedCandle } from './illustrations'
+
 export type CandleModel = {
   name: string
   slug: string
@@ -5,7 +7,7 @@ export type CandleModel = {
   note?: string
 }
 
-// Precios COP del catálogo Memora consultado el 11 de octubre de 2026.
+// Precios COP del catálogo Memora consultado el 19 de diciembre de 2026.
 // null indica un modelo sin precio publicado; no se aplica un precio inventado.
 export const candleModels: CandleModel[] = [
   {
@@ -16,7 +18,7 @@ export const candleModels: CandleModel[] = [
   {
     "name": "Cilindro de burbujas",
     "slug": "cilindro-burbujas",
-    "price": 39000
+    "price": 42000
   },
   {
     "name": "Quemador curvo",
@@ -24,12 +26,12 @@ export const candleModels: CandleModel[] = [
     "price": null
   },
   {
-    "name": "Cilindro de corazones",
+    "name": "San Valentín corazones",
     "slug": "cilindro-corazones",
     "price": 22000
   },
   {
-    "name": "Árbol floral",
+    "name": "Árbol de flor de cerezo",
     "slug": "arbol-floral",
     "price": 23000
   },
@@ -39,9 +41,9 @@ export const candleModels: CandleModel[] = [
     "price": null
   },
   {
-    "name": "Cubo de burbujas",
+    "name": "Burbujas cuadrada mini",
     "slug": "cubo-burbujas",
-    "price": null
+    "price": 18000
   },
   {
     "name": "Caja de rosas",
@@ -54,7 +56,7 @@ export const candleModels: CandleModel[] = [
     "price": 19000
   },
   {
-    "name": "Cubo de flores",
+    "name": "Margaritas cúbicas",
     "slug": "cubo-flores",
     "price": 22000
   },
@@ -109,9 +111,9 @@ export const candleModels: CandleModel[] = [
     "price": 28000
   },
   {
-    "name": "Burbujas mediana",
+    "name": "Burbujas cuadrada",
     "slug": "burbujas-mediana",
-    "price": 28000
+    "price": 33000
   },
   {
     "name": "Virgen María rezando",
@@ -139,7 +141,7 @@ export const candleModels: CandleModel[] = [
     "price": 12000
   },
   {
-    "name": "Jardín de suculentas",
+    "name": "Jardín de suculentas con base ovalada",
     "slug": "jardin-suculentas",
     "price": 35000
   },
@@ -148,6 +150,9 @@ export const candleModels: CandleModel[] = [
     "slug": "ramo-peonias",
     "price": 45000
   },
+  { name: 'Árbol de Navidad', slug: 'arbol-navidad', price: 12000 },
+  { name: 'Calcetín navideño', slug: 'calcetin-navidad', price: 15000 },
+  { name: 'Casa pesebre', slug: 'casa-pesebre', price: 40000 },
   {
     "name": "Papá Noel manzana",
     "slug": "papa-noel-manzana",
@@ -159,7 +164,7 @@ export const candleModels: CandleModel[] = [
     "price": 40000
   },
   {
-    "name": "Gnomo con regalos",
+    "name": "Papá Noel regalos",
     "slug": "gnomo-regalos",
     "price": 40000
   },
@@ -176,7 +181,7 @@ export const candleModels: CandleModel[] = [
   {
     "name": "Flor de frangipani triple",
     "slug": "frangipani-triple",
-    "price": 3000,
+    "price": 6000,
     "note": "Decoración aromatizada sin mecha."
   },
   {
@@ -275,9 +280,26 @@ export const candleColors = [
 ]
 
 export const candleImage = (modelSlug: string, colorSlug: string) =>
+  illustratedCandle(modelSlug, candleColors.find(c => c.slug === colorSlug)?.value ?? '#f7d99e') ??
   `/images/velas/vela${modelSlug}${colorSlug}.png`
 
 export const formatCandlePrice = (price: number) =>
   new Intl.NumberFormat('es-CO', {
     style: 'currency', currency: 'COP', maximumFractionDigits: 0
   }).format(price)
+
+const groups = {
+  Navideñas: /^(papa-noel-|gnomo-|arbol-navidad|calcetin-navidad|casa-pesebre)/,
+  Florales: /^(arbol-floral|caja-rosas|oso-floral|cubo-flores|ramo-|flor-|jardin-|cesta-|frangipani-|geometrica-flor)/,
+  Geométricas: /^(geometrica-|cilindro-|cubo-|burbujas-)/,
+  Corazones: /corazon/,
+  Religiosas: /^(virgen-|sagrada-familia-|casa-pesebre)/,
+  Figuras: /^(oso-|ovejita-|pastel-|balon-|calabaza-|gnomo-|papa-noel-)/,
+  Vasos: /^vaso-/,
+  Quemadores: /^quemador-/
+}
+
+export const shapeGroups: Record<string, CandleModel[]> = { Todas: candleModels }
+for (const [name, pattern] of Object.entries(groups)) {
+  shapeGroups[name] = candleModels.filter(model => pattern.test(model.slug))
+}

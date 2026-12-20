@@ -466,12 +466,12 @@ const _routes = [
   {
     name: "index",
     path: "/",
-    component: () => import("./_nuxt/index-3qqFWfBt.js")
+    component: () => import("./_nuxt/index-CLYH8qnu.js")
   },
   {
     name: "veladetail",
     path: "/veladetail",
-    component: () => import("./_nuxt/veladetail-6Iq6c5Na.js")
+    component: () => import("./_nuxt/veladetail-DDQ_-DKZ.js")
   }
 ];
 const ROUTE_KEY_PARENTHESES_RE = /(:\w+)\([^)]+\)/g;
@@ -1101,7 +1101,7 @@ const plugin = /* @__PURE__ */ defineNuxtPlugin({
     };
   }
 });
-const LazyIcon = defineAsyncComponent(() => import("./_nuxt/index-DwcbW_k1.js").then((r) => r["default"] || r.default || r));
+const LazyIcon = defineAsyncComponent(() => import("./_nuxt/index-Duaa7-Ao.js").then((r) => r["default"] || r.default || r));
 const lazyGlobalComponents = [
   ["Icon", LazyIcon]
 ];
@@ -1344,7 +1344,7 @@ const _sfc_main$1 = {
     const statusText = _error.statusMessage ?? (is404 ? "Page Not Found" : "Internal Server Error");
     const description = _error.message || _error.toString();
     const stack = void 0;
-    const _Error404 = defineAsyncComponent(() => import("./_nuxt/error-404-BknBQ3vm.js"));
+    const _Error404 = defineAsyncComponent(() => import("./_nuxt/error-404-HnwDejCk.js"));
     const _Error = defineAsyncComponent(() => import("./_nuxt/error-500-CJPV8Ke_.js"));
     const ErrorTemplate = is404 ? _Error404 : _Error;
     return (_ctx, _push, _parent, _attrs) => {
@@ -1437,15 +1437,16 @@ let entry;
 }
 const entry_default = ((ssrContext) => entry(ssrContext));
 export {
-  useRouter as a,
-  useNuxtApp as b,
-  useRuntimeConfig as c,
-  nuxtLinkDefaults as d,
+  useRoute as a,
+  useRouter as b,
+  useNuxtApp as c,
+  useRuntimeConfig as d,
   entry_default as default,
   encodeRoutePath as e,
-  asyncDataDefaults as f,
-  createError as g,
-  useAppConfig as h,
+  nuxtLinkDefaults as f,
+  asyncDataDefaults as g,
+  createError as h,
+  useAppConfig as i,
   navigateTo as n,
   resolveRouteObject as r,
   useHead as u

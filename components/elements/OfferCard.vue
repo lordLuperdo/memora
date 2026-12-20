@@ -1,73 +1,86 @@
-﻿<script setup lang="ts">
-import BrandLogo from '~/components/elements/BrandLogo.vue'
-import vela from '~/components/ui/imgs/memorahh1.png'
-import moras from '~/components/ui/imgs/moras.png'
+<script setup lang="ts">
+import { specials } from '~/store/specials'
 import logo from '~/components/ui/imgs/logo.png'
-import cereza from '~/components/ui/imgs/cerezas.png'
-import granos from '~/components/ui/imgs/granos.png'
+import { shapeGroups, candleImage, formatCandlePrice } from '~/store/candles'
+import { bouquets } from '~/store/bouquets'
+import { UseDataEstore } from '~/store/store'
 
-defineProps<{
-  price: number
-}>()
-
-const emit = defineEmits<{
-  add: []
-}>()
+const cart = UseDataEstore()
+const slides = [
+  ...shapeGroups.Navideñas.map(model => {
+    const color = model.slug.includes('gnomo-timido') || model.slug === 'arbol-navidad' ? 'verde'
+      : model.slug === 'casa-pesebre' ? 'crema' : 'rojo'
+    return {
+      nombre: model.name, precio: model.price, imagen: candleImage(model.slug, color),
+      query: { forma: model.slug, color }
+    }
+  }),
+  ...specials.filter(item => item.categoria === 'Navideñas').map(item => ({ ...item, query: null })),
+  ...bouquets.filter(item => item.id.endsWith('-navideno')).map(item => ({ ...item, query: null }))
+]
+const index = ref(slides.findIndex(item => item.query?.forma === 'papa-noel-manzana'))
+const current = computed(() => slides[index.value])
+const change = (step: number) => {
+  index.value = (index.value + step + slides.length) % slides.length
+}
+let start: Touch | undefined
+function swipe(event: TouchEvent) {
+  if (!start) return
+  const end = event.changedTouches[0]
+  const dx = end.clientX - start.clientX
+  if (Math.abs(dx) > Math.max(45, Math.abs(end.clientY - start.clientY))) change(dx < 0 ? 1 : -1)
+  start = undefined
+}
+function add() {
+  const item = current.value
+  if (item.query === null) {
+    cart.agregarAlCarrito(item)
+  } else if (item.precio !== null) {
+    cart.agregarAlCarrito({
+      id: 'navidad-' + item.query.forma, nombre: item.nombre + ' (' + item.query.color + ')', imagen: item.imagen,
+      precio: item.precio, descripcion: 'Vela navideña · ' + item.query.color
+    })
+  }
+}
 </script>
 
 <template>
-  <section class="relative h-full w-full overflow-hidden bg-gradient-to-b from-memora-mist via-[#E5F4F8] to-[#F0FAFF] px-4 pb-10 pt-5 sm:px-6 md:min-h-screen md:px-10 md:py-10 lg:px-14">
-    <div class="pointer-events-none absolute -left-40 -top-40 h-63 w-63 rounded-full" >
-      <img :src="moras" class="" alt="">
+  <section id="oferta" aria-label="Velas navideñas" aria-roledescription="carrusel"
+    class="bg-gradient-to-b from-memora-mist to-[#F0FAFF] px-4 pb-12 pt-6 text-center text-memora-ink"
+    @keydown.left.prevent="change(-1)" @keydown.right.prevent="change(1)">
+    <img :src="logo" class="mx-auto w-36 md:w-44" alt="Memora">
+    <p class="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-memora-violet">✦ Promo de la semana ✦</p>
+    <h1 class="mt-3 font-brand text-4xl font-bold md:text-6xl">Velas navideñas</h1>
+    <div class="mx-auto mt-6 flex max-w-xl items-center justify-between gap-2">
+      <button aria-label="Anterior" class="arrow" @click="change(-1)"><Icon name="ph:caret-left-bold" /></button>
+      <div class="aspect-square w-full min-w-0 max-w-sm touch-pan-y overflow-hidden rounded-[2rem] bg-white shadow-soft"
+        @touchstart.passive="start = $event.touches[0]" @touchend.passive="swipe">
+        <img :key="current.imagen" :src="current.imagen" :alt="current.nombre" class="h-full w-full object-contain">
+      </div>
+      <button aria-label="Siguiente" class="arrow" @click="change(1)"><Icon name="ph:caret-right-bold" /></button>
     </div>
-    <div class="pointer-events-none absolute -right-40  -top-40 h-63 w-63 rounded-full" >
-      <img :src="moras" class="scale-x-[-1]" alt="">
-    </div>
-
-    <div class="md:mx-auto  md:min-h-[calc(100vh-5rem)] md:max-w-6xl md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-x-10 lg:gap-x-16">
-    <div class="flex justify-center items-center px-24 md:col-start-1 md:row-start-1 md:px-10 lg:px-16">
-    <img :src="logo" class="max-w-full lg:w-60 " alt="">  
-    </div>
-    
-
-    <div class="mx-auto mt-4 w-fit rounded bg-memora-violet px-5 py-1 text-center text-2xl text-memora-mist font-semibold md:col-start-1 md:row-start-2 md:text-3xl lg:text-6xl">
-      Oferta de la semana
-    </div>
-    <p class="mx-auto mt-2 max-w-[260px] text-center text-lg font-bold text-memora-deep md:col-start-1 md:row-start-3 md:max-w-md md:text-xl">
-      Nuestra vela memora esta al alcance no te la pierdas.
-    </p>
-
-    <div class="relative mx-auto mt-4 flex h-64 max-w-[300px] items-center justify-center md:col-start-2 md:row-span-4 md:row-start-1 md:mt-0 md:h-[400px] md:max-w-[440px] lg:h-[460px]">
-      <div class="absolute left-1/2 top-7 z-0 h-44 w-44 -translate-x-1/2 rounded-full bg-memora-ink md:top-16 md:h-60 md:w-60" />
-      <img
-        :src="granos"
-        alt=""
-        class="pointer-events-none absolute left-16 -top-0 z-0 w-20 -rotate-12 md:-left-10 md:top-16 md:w-28"
-      >
-      <div class="absolute -left-4 -rotate-12 top-14 h-22 w-22 rounded-full bg-mmora-rose z-20 md:-left-10 md:top-56  md:h-32 md:w-32" >
-          <img :src="cereza" alt="" class="">
-        </div>
-      <div class="absolute right-5 top-10 h-10 w-10 rounded-full bg-memora-ose z-0 md:-right-10 md:top-28 md:h-20 md:w-20" >
-          <img :src="cereza" alt="" class="">
-        </div>
-             
-            <div class="relative z-10 h-56 rounded-b-3xl rounded-t-lg">
-               <img :src="vela" class="relative h-48 -rotate-12 md:h-64" alt="">
-            </div>
-
-      <span class="absolute bottom-16 -right-0 rounded-full z-20 bg-memora-blush px-3 py-1 text-lg font-bold text-memora-violet md:bottom-16 md:-right-20 md:px-5 md:py-2 md:text-2xl">
-        {{ new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(price) }}
-      </span>
-    </div>
-
-    <div class="mt-4 flex justify-center gap-2 md:col-start-1 md:row-start-4 md:mt-8 md:flex-wrap">
-      <button class="rounded bg-memora-violet px-4 py-2 text-lg font-bold text-white" @click="emit('add')">
-        Agregar al carrito
+    <div class="my-3 flex justify-center">
+      <button v-for="(item, i) in slides" :key="item.nombre" :aria-label="'Ver ' + item.nombre"
+        :aria-pressed="index === i" class="p-1.5 sm:p-2" @click="index = i">
+        <span class="block h-2 rounded-full bg-memora-violet transition-all" :class="index === i ? 'w-6' : 'w-2 opacity-30'" />
       </button>
-      <NuxtLink to="/veladetail" class="rounded border border-memora-violet px-4 py-2 text-lg font-bold text-memora-violet">
-        Conocer más
-      </NuxtLink>
     </div>
+    <div aria-live="polite" aria-atomic="true">
+      <p v-if="current.query === null && current.nombre.startsWith('Set ')" class="text-sm">Incluye base de cerámica y empaque. Imagen de la vela individual.</p>
+      <h2 class="text-2xl font-bold">{{ current.nombre }}</h2>
+      <p class="mt-1 text-xl font-bold text-memora-violet">{{ current.precio === null ? 'Precio por confirmar' : formatCandlePrice(current.precio) }}</p>
+    </div>
+    <div class="mt-5 flex flex-wrap justify-center gap-2">
+      <button v-if="current.precio !== null" class="rounded-lg bg-memora-violet px-4 py-3 font-bold text-white" @click="add">Agregar al carrito</button>
+      <NuxtLink v-if="current.query" :to="{ path: '/veladetail', query: current.query }"
+        class="rounded-lg border border-memora-violet px-4 py-3 font-bold text-memora-violet">Personalizar</NuxtLink>
     </div>
   </section>
 </template>
+
+<style scoped>
+.arrow {
+  @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-xl text-memora-violet shadow-soft hover:bg-memora-violet hover:text-white;
+}
+</style>
+

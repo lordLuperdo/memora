@@ -18,6 +18,7 @@ interface _GlobalComponents {
   ElementsBrandLogo: typeof import("../../components/elements/BrandLogo.vue")['default']
   ElementsCandleCustomizerFrame: typeof import("../../components/elements/CandleCustomizerFrame.vue")['default']
   ElementsCartSummary: typeof import("../../components/elements/CartSummary.vue")['default']
+  ElementsCatalogList: typeof import("../../components/elements/CatalogList.vue")['default']
   ElementsEssenceCard: typeof import("../../components/elements/EssenceCard.vue")['default']
   ElementsFloatingCartPopup: typeof import("../../components/elements/FloatingCartPopup.vue")['default']
   ElementsInterestCard: typeof import("../../components/elements/InterestCard.vue")['default']
@@ -51,6 +52,7 @@ interface _GlobalComponents {
   LazyElementsBrandLogo: LazyComponent<typeof import("../../components/elements/BrandLogo.vue")['default']>
   LazyElementsCandleCustomizerFrame: LazyComponent<typeof import("../../components/elements/CandleCustomizerFrame.vue")['default']>
   LazyElementsCartSummary: LazyComponent<typeof import("../../components/elements/CartSummary.vue")['default']>
+  LazyElementsCatalogList: LazyComponent<typeof import("../../components/elements/CatalogList.vue")['default']>
   LazyElementsEssenceCard: LazyComponent<typeof import("../../components/elements/EssenceCard.vue")['default']>
   LazyElementsFloatingCartPopup: LazyComponent<typeof import("../../components/elements/FloatingCartPopup.vue")['default']>
   LazyElementsInterestCard: LazyComponent<typeof import("../../components/elements/InterestCard.vue")['default']>

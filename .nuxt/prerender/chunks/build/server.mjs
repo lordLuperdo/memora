@@ -1,4 +1,4 @@
-import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { hasInjectionContext, getCurrentInstance, inject, defineComponent, createElementBlock, shallowRef, provide, cloneVNode, h, defineAsyncComponent, ref, Suspense, Fragment, useSSRContext, createApp, shallowReactive, onErrorCaptured, onServerPrefetch, unref, createVNode, resolveDynamicComponent, reactive, effectScope, mergeProps, getCurrentScope, toRef, isReadonly, toRaw, isRef, isShallow, isReactive } from 'file://C:/Users/ACER/Documents/yo/memora/node_modules/vue/index.mjs';
+import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { hasInjectionContext, inject, getCurrentInstance, defineComponent, createElementBlock, shallowRef, provide, cloneVNode, h, defineAsyncComponent, ref, Suspense, Fragment, useSSRContext, createApp, shallowReactive, onErrorCaptured, onServerPrefetch, unref, createVNode, resolveDynamicComponent, reactive, effectScope, mergeProps, getCurrentScope, toRef, isReadonly, toRaw, isRef, isShallow, isReactive } from 'file://C:/Users/ACER/Documents/yo/memora/node_modules/vue/index.mjs';
 import { $fetch as $fetch$1 } from 'file://C:/Users/ACER/Documents/yo/memora/node_modules/ofetch/dist/node.mjs';
 import { e as baseURL } from '../_/nitro.mjs';
 import { createHooks } from 'file://C:/Users/ACER/Documents/yo/memora/node_modules/hookable/dist/index.mjs';
@@ -487,12 +487,12 @@ const _routes = [
   {
     name: "index",
     path: "/",
-    component: () => import('./index-3qqFWfBt.mjs')
+    component: () => import('./index-CLYH8qnu.mjs')
   },
   {
     name: "veladetail",
     path: "/veladetail",
-    component: () => import('./veladetail-6Iq6c5Na.mjs')
+    component: () => import('./veladetail-DDQ_-DKZ.mjs')
   }
 ];
 const ROUTE_KEY_PARENTHESES_RE = /(:\w+)\([^)]+\)/g;
@@ -1118,7 +1118,7 @@ const plugin = /* @__PURE__ */ defineNuxtPlugin({
     };
   }
 });
-const LazyIcon = defineAsyncComponent(() => import('./index-DwcbW_k1.mjs').then((r) => r["default"] || r.default || r));
+const LazyIcon = defineAsyncComponent(() => import('./index-Duaa7-Ao.mjs').then((r) => r["default"] || r.default || r));
 const lazyGlobalComponents = [
   ["Icon", LazyIcon]
 ];
@@ -1358,7 +1358,7 @@ const _sfc_main$1 = {
     const statusText = _error.statusMessage ?? (is404 ? "Page Not Found" : "Internal Server Error");
     const description = _error.message || _error.toString();
     const stack = void 0;
-    const _Error404 = defineAsyncComponent(() => import('./error-404-BknBQ3vm.mjs'));
+    const _Error404 = defineAsyncComponent(() => import('./error-404-HnwDejCk.mjs'));
     const _Error = defineAsyncComponent(() => import('./error-500-CJPV8Ke_.mjs'));
     const ErrorTemplate = is404 ? _Error404 : _Error;
     return (_ctx, _push, _parent, _attrs) => {
@@ -1451,5 +1451,5 @@ let entry;
 }
 const entry_default = ((ssrContext) => entry(ssrContext));
 
-export { useRouter as a, useNuxtApp as b, useRuntimeConfig as c, nuxtLinkDefaults as d, entry_default as default, encodeRoutePath as e, asyncDataDefaults as f, createError as g, useAppConfig as h, navigateTo as n, resolveRouteObject as r, useHead as u };
+export { useRoute as a, useRouter as b, useNuxtApp as c, useRuntimeConfig as d, entry_default as default, encodeRoutePath as e, nuxtLinkDefaults as f, asyncDataDefaults as g, createError as h, useAppConfig as i, navigateTo as n, resolveRouteObject as r, useHead as u };
 //# sourceMappingURL=server.mjs.map

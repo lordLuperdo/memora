@@ -1,6 +1,8 @@
 const interopDefault = r => r.default || r || []
 export default {
-  "node_modules/nuxt/dist/app/entry.js": () => import('./_nuxt/entry-styles.DjRagJ-U.mjs').then(interopDefault),
-  "node_modules/nuxt/dist/app/components/error-500.vue": () => import('./_nuxt/error-500-styles.ulHNpcF1.mjs').then(interopDefault),
-  "node_modules/nuxt/dist/app/components/error-404.vue": () => import('./_nuxt/error-404-styles.CiJjK6WX.mjs').then(interopDefault)
+  "node_modules/nuxt/dist/app/entry.js": () => import('./_nuxt/entry-styles._tmnnpeB.mjs').then(interopDefault),
+  "pages/index.vue": () => import('./_nuxt/index-styles.Bsn_6lsf.mjs').then(interopDefault),
+  "components/elements/OfferCard.vue": () => import('./_nuxt/index-styles.Bsn_6lsf.mjs').then(interopDefault),
+  "node_modules/nuxt/dist/app/components/error-404.vue": () => import('./_nuxt/error-404-styles.CiJjK6WX.mjs').then(interopDefault),
+  "node_modules/nuxt/dist/app/components/error-500.vue": () => import('./_nuxt/error-500-styles.ulHNpcF1.mjs').then(interopDefault)
 }

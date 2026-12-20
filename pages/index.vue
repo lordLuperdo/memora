@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { UseDataEstore } from '~/store/store'
 import { useEssenceStore } from '~/store/data'
 import { storeToRefs } from 'pinia'
-import BrandLogo from '~/components/elements/BrandLogo.vue'
+import CatalogList from '~/components/elements/CatalogList.vue'
 import EssenceCard from '~/components/elements/EssenceCard.vue'
 import FloatingCartPopup from '~/components/elements/FloatingCartPopup.vue'
 import OfferCard from '~/components/elements/OfferCard.vue'
@@ -10,32 +9,8 @@ import PersonalizerCard from '~/components/elements/PersonalizerCard.vue'
 import BouquetCarousel from '~/components/elements/BouquetCarousel.vue'
 
 
-const store = UseDataEstore()
 const essenceStore = useEssenceStore()
 const { essences } = storeToRefs(essenceStore)
-const selectedCategory = ref('Todas')
-
-const essenceCategories = computed(() => [
-  'Todas',
-  ...new Set(essences.value.map((essence) => essence.categoria))
-])
-
-const filteredEssences = computed(() => {
-  if (selectedCategory.value === 'Todas') return essences.value
-
-  return essences.value.filter((essence) => essence.categoria === selectedCategory.value)
-})
-
-const oferta = {
-  id: 'vela-cereza-semana',
-  nombre: 'Oferta de la semana',
-  descripcion: 'Nuestra vela memora esta al alcance no te la pierdas.',
-  precio: 30000
-}
-
-const agregarOferta = () => {
-  store.agregarAlCarrito(oferta)
-}
 </script>
 
 <template>
@@ -44,16 +19,9 @@ const agregarOferta = () => {
 
     
 
-    <section class="relative w-full overflow-hidden bg-[#F0FAFF] md:min-h-screen">
-      <div class="grid w-full items-center gap-10 md:min-h-screen md:block">
-       
+    <OfferCard />
 
-        <div id="oferta" class="w-full max-w-full md:min-h-screen">
-          <OfferCard :price="oferta.precio" @add="agregarOferta" />
-        </div>
-      </div>
-    </section>
-
+    <CatalogList />
     <BouquetCarousel />
 
     <section id="personaliza" class="-mt-px bg-[#F0FAFF] px-4 md:px-8 md:py-12 lg:px-12 lg:py-16">
@@ -76,27 +44,12 @@ const agregarOferta = () => {
           </NuxtLink>
         </div>
 
-        <div class="mt-8 flex snap-x gap-3 overflow-x-auto pb-3 md:flex-wrap md:justify-center md:overflow-visible">
-          <button
-            v-for="category in essenceCategories"
-            :key="category"
-            class="shrink-0 snap-start rounded-full border px-5 py-2 text-base font-bold transition-colors"
-            :class="selectedCategory === category
-              ? 'border-memora-violet bg-memora-violet text-white'
-              : 'border-memora-violet bg-white text-memora-violet'"
-            @click="selectedCategory = category"
-          >
-            {{ category }}
-          </button>
-        </div>
-
-        <div class="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <EssenceCard
-            v-for="essence in filteredEssences"
+            v-for="essence in essences"
             :key="essence.id"
             :nombre="essence.nombre"
             :descripcion="essence.descripcion"
-            :notas="essence.notas"
             :color="essence.color"
             :icono="essence.icono"
           />

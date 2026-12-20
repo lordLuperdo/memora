@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import type { CandleOption } from '~/store/store'
-import { candleModels, candleColors, candleImage, formatCandlePrice } from '~/store/candles'
+import { shapeGroups, candleModels, candleColors, candleImage, formatCandlePrice } from '~/store/candles'
 
 type Essence = {
   id: string
   nombre: string
   descripcion: string
-  notas: string
   color: string
   icono: string
 }
@@ -20,10 +19,12 @@ const emit = defineEmits<{
 }>()
 
 const colors = candleColors
-const shapes = candleModels
+const { query } = useRoute()
 
+const group = ref('Todas')
+const shapes = computed(() => shapeGroups[group.value])
 const selectedColor = ref(colors[3])
-const selectedShape = ref(shapes[1])
+const selectedShape = ref(candleModels[1])
 const selectedEssence = ref<Essence | null>(props.essences[0] ?? null)
 const imageHasError = ref(false)
 const isFragranceOpen = ref(false)
@@ -81,8 +82,28 @@ watch([selectedColor, selectedShape], () => {
   imageHasError.value = false
 })
 
+function alignShape() {
+  const row = shapeScroller.value
+  const active = row?.querySelector<HTMLElement>('[aria-pressed="true"]')
+  if (row && active) row.scrollLeft += active.getBoundingClientRect().left - row.getBoundingClientRect().left
+  updateShapeScroll()
+}
+
+watch(group, () => {
+  if (!shapes.value.some(item => item.slug === selectedShape.value.slug)) {
+    selectedShape.value = shapes.value.find(item => item.price !== null) ?? shapes.value[0]
+  }
+  nextTick(alignShape)
+})
+watch(selectedShape, () => nextTick(alignShape))
 onMounted(() => {
-  nextTick(updateShapeScroll)
+  const initial = candleModels.find(model => model.slug === query.forma)
+  if (initial) {
+    if (shapeGroups.Navideñas.includes(initial)) group.value = 'Navideñas'
+    selectedShape.value = initial
+    selectedColor.value = colors.find(color => color.slug === query.color) ?? colors[3]
+  }
+  nextTick(alignShape)
   window.addEventListener('resize', updateShapeScroll)
 })
 
@@ -95,6 +116,14 @@ onBeforeUnmount(() => {
   <section class="mx-auto w-full max-w-5xl px-4 py-6 md:rounded-lg md:bg-[#F0FAFF] md:px-8 md:py-8 md:shadow-soft lg:max-w-6xl lg:px-12 lg:py-12">
    
 
+    <div role="group" aria-label="Filtrar formas" class="mb-6 flex flex-wrap justify-center gap-2">
+      <button v-for="(_, name) in shapeGroups" :key="name" :aria-pressed="group === name"
+        class="rounded-full border border-memora-violet px-3 py-2 text-sm font-bold transition-colors md:px-4"
+        :class="group === name ? 'bg-memora-violet text-white' : 'bg-white text-memora-violet'"
+        @click="group = String(name)">
+        {{ name }}
+      </button>
+    </div>
     <div class="grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
       <div>
         <div class="relative mx-auto mt-5 w-full max-w-[500px] pl-12 md:pl-16">
@@ -182,18 +211,18 @@ onBeforeUnmount(() => {
             class="flex w-full items-center justify-between rounded-full bg-memora-violet px-4 py-2 text-base font-bold text-white"
             @click="isFragranceOpen = !isFragranceOpen"
           >
-            <span>{{ selectedEssence?.nombre || 'Selecciona una esencia' }}</span>
+            <span>{{ selectedEssence?.icono }} {{ selectedEssence?.nombre || 'Selecciona una esencia' }}</span>
             <Icon name="ph:caret-down-bold" class="h-4 w-4" />
           </button>
-          <div v-if="isFragranceOpen" class="absolute left-0 right-0 z-20 rounded-b-2xl bg-memora-violet px-4 pb-3 text-white shadow-soft md:max-h-80 md:overflow-y-auto">
+          <div v-if="isFragranceOpen" class="mt-1 rounded-2xl bg-memora-violet px-4 pb-3 text-white shadow-soft md:max-h-80 md:overflow-y-auto">
             <button
               v-for="essence in props.essences"
               :key="essence.id"
               class="block w-full border-b border-white/30 py-2 text-left text-lg"
               @click="selectEssence(essence)"
             >
-              <span class="font-bold">{{ essence.nombre }}</span>
-              <span class="mt-1 block text-sm text-white/80">{{ essence.notas }}</span>
+              <span class="font-bold">{{ essence.icono }} {{ essence.nombre }}</span>
+              <span class="mt-1 block text-sm text-white/80">{{ essence.descripcion }}</span>
             </button>
           </div>
         </div>
@@ -205,3 +234,4 @@ onBeforeUnmount(() => {
     </div>
   </section>
 </template>
+

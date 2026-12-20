@@ -18,6 +18,7 @@ export const ElementsBouquetCarousel: typeof import("../components/elements/Bouq
 export const ElementsBrandLogo: typeof import("../components/elements/BrandLogo.vue")['default']
 export const ElementsCandleCustomizerFrame: typeof import("../components/elements/CandleCustomizerFrame.vue")['default']
 export const ElementsCartSummary: typeof import("../components/elements/CartSummary.vue")['default']
+export const ElementsCatalogList: typeof import("../components/elements/CatalogList.vue")['default']
 export const ElementsEssenceCard: typeof import("../components/elements/EssenceCard.vue")['default']
 export const ElementsFloatingCartPopup: typeof import("../components/elements/FloatingCartPopup.vue")['default']
 export const ElementsInterestCard: typeof import("../components/elements/InterestCard.vue")['default']
@@ -51,6 +52,7 @@ export const LazyElementsBouquetCarousel: LazyComponent<typeof import("../compon
 export const LazyElementsBrandLogo: LazyComponent<typeof import("../components/elements/BrandLogo.vue")['default']>
 export const LazyElementsCandleCustomizerFrame: LazyComponent<typeof import("../components/elements/CandleCustomizerFrame.vue")['default']>
 export const LazyElementsCartSummary: LazyComponent<typeof import("../components/elements/CartSummary.vue")['default']>
+export const LazyElementsCatalogList: LazyComponent<typeof import("../components/elements/CatalogList.vue")['default']>
 export const LazyElementsEssenceCard: LazyComponent<typeof import("../components/elements/EssenceCard.vue")['default']>
 export const LazyElementsFloatingCartPopup: LazyComponent<typeof import("../components/elements/FloatingCartPopup.vue")['default']>
 export const LazyElementsInterestCard: LazyComponent<typeof import("../components/elements/InterestCard.vue")['default']>

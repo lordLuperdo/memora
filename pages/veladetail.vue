@@ -47,8 +47,8 @@ const agregarPersonalizada = (opciones: CandleOption & { imagen: string; formaSl
 
     
 
-    <section class="mx-auto max-w-6xl px-5 py-10 md:px-8 md:py-12 lg:px-10 lg:py-16">
-      <div class="mb-6 max-w-2xl md:mb-10 lg:max-w-3xl">
+    <section class="mx-auto max-w-6xl px-1 pb-10 pt-20 md:px-8 lg:px-10">
+      <div class="mb-2 px-4 max-w-2xl md:mb-4 lg:max-w-3xl">
         <p class="text-base font-bold uppercase tracking-[0.22em] text-memora-violet">Color · Forma · Aroma</p>
         <h1 class="mt-3 font-brand text-4xl font-bold text-memora-ink md:text-6xl">
           Personaliza tu vela
