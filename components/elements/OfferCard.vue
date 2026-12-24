@@ -1,18 +1,18 @@
 <script setup lang="ts">
+import ProductPhoto from './ProductPhoto.vue'
 import { specials } from '~/store/specials'
 import logo from '~/components/ui/imgs/logo.png'
-import { shapeGroups, candleImage, formatCandlePrice } from '~/store/candles'
+import { catalogPhoto } from '~/store/catalogPhotos'
+import { christmasColor, shapeGroups, formatCandlePrice } from '~/store/candles'
 import { bouquets } from '~/store/bouquets'
 import { UseDataEstore } from '~/store/store'
 
 const cart = UseDataEstore()
 const slides = [
   ...shapeGroups.Navideñas.map(model => {
-    const color = model.slug.includes('gnomo-timido') || model.slug === 'arbol-navidad' ? 'verde'
-      : model.slug === 'casa-pesebre' ? 'crema' : 'rojo'
     return {
-      nombre: model.name, precio: model.price, imagen: candleImage(model.slug, color),
-      query: { forma: model.slug, color }
+      nombre: model.name, precio: model.price, imagen: catalogPhoto(model.slug),
+      query: { forma: model.slug, color: christmasColor(model.slug) }
     }
   }),
   ...specials.filter(item => item.categoria === 'Navideñas').map(item => ({ ...item, query: null })),
@@ -55,7 +55,7 @@ function add() {
       <button aria-label="Anterior" class="arrow" @click="change(-1)"><Icon name="ph:caret-left-bold" /></button>
       <div class="aspect-square w-full min-w-0 max-w-sm touch-pan-y overflow-hidden rounded-[2rem] bg-white shadow-soft"
         @touchstart.passive="start = $event.touches[0]" @touchend.passive="swipe">
-        <img :key="current.imagen" :src="current.imagen" :alt="current.nombre" class="h-full w-full object-contain">
+        <ProductPhoto v-if="current.imagen" :key="current.imagen" :src="current.imagen" :alt="current.nombre" class="h-full w-full" />
       </div>
       <button aria-label="Siguiente" class="arrow" @click="change(1)"><Icon name="ph:caret-right-bold" /></button>
     </div>
@@ -66,7 +66,7 @@ function add() {
       </button>
     </div>
     <div aria-live="polite" aria-atomic="true">
-      <p v-if="current.query === null && current.nombre.startsWith('Set ')" class="text-sm">Incluye base de cerámica y empaque. Imagen de la vela individual.</p>
+      <p v-if="current.query === null && current.nombre.startsWith('Set ')" class="text-sm">Incluye base de cerámica y empaque.</p>
       <h2 class="text-2xl font-bold">{{ current.nombre }}</h2>
       <p class="mt-1 text-xl font-bold text-memora-violet">{{ current.precio === null ? 'Precio por confirmar' : formatCandlePrice(current.precio) }}</p>
     </div>
@@ -83,4 +83,3 @@ function add() {
   @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-xl text-memora-violet shadow-soft hover:bg-memora-violet hover:text-white;
 }
 </style>
-

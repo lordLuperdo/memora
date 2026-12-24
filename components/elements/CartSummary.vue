@@ -1,4 +1,5 @@
 ﻿<script setup lang="ts">
+import ProductPhoto from './ProductPhoto.vue'
 import { storeToRefs } from 'pinia'
 import { UseDataEstore } from '~/store/store'
 import { useWhatsappCart } from '~/hooks/whatsapp/useWhatsappCart'
@@ -34,7 +35,7 @@ const money = (value: number) =>
         <div class="flex items-start justify-between gap-3">
           <div class="flex min-w-0 gap-3">
             <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-memora-mist">
-              <img v-if="item.imagen" :src="item.imagen" :alt="item.nombre" class="h-full w-full object-cover">
+              <ProductPhoto v-if="item.imagen" :src="item.imagen" :alt="item.nombre" class="h-full w-full" />
               <Icon v-else name="ph:flame-duotone" class="h-8 w-8 text-memora-violet" />
             </div>
             <div class="min-w-0">

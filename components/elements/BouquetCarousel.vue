@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ProductPhoto from './ProductPhoto.vue'
 import { bouquets } from '~/store/bouquets'
 import { UseDataEstore } from '~/store/store'
 
@@ -6,7 +7,6 @@ const cart = UseDataEstore()
 const track = ref<HTMLElement | null>(null)
 const canGoBack = ref(false)
 const canGoForward = ref(true)
-const announcement = ref('')
 const money = (price: number) => new Intl.NumberFormat('es-CO', {
   style: 'currency', currency: 'COP', maximumFractionDigits: 0
 }).format(price)
@@ -31,7 +31,6 @@ const move = (direction: number) => {
 
 const addBouquet = (bouquet: (typeof bouquets)[number]) => {
   cart.agregarAlCarrito(bouquet)
-  announcement.value = `${bouquet.nombre} agregado al carrito. ${cart.totalProductos} productos en tu carrito.`
 }
 
 let observer: ResizeObserver | undefined
@@ -65,7 +64,7 @@ onBeforeUnmount(() => observer?.disconnect())
         <li v-for="bouquet in bouquets" :key="bouquet.id" class="flex w-[85%] shrink-0 snap-start sm:w-[calc(50%_-_0.625rem)] lg:w-[calc(33.333%_-_0.834rem)]">
           <article class="flex w-full flex-col overflow-hidden rounded-2xl border border-memora-violet/10 bg-white shadow-sm">
             <div class="aspect-square overflow-hidden bg-memora-mist/30">
-              <img :src="bouquet.imagen" :alt="bouquet.nombre" width="627" height="627" loading="lazy" class="h-full w-full object-contain">
+              <ProductPhoto v-if="bouquet.imagen" :src="bouquet.imagen" :alt="bouquet.nombre" loading="lazy" class="h-full w-full" />
             </div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-xl font-bold text-memora-ink">{{ bouquet.nombre }}</h3>
@@ -79,8 +78,6 @@ onBeforeUnmount(() => observer?.disconnect())
           </article>
         </li>
       </ul>
-      <p role="status" aria-live="polite" class="mt-2 min-h-6 text-sm font-bold text-memora-violet">{{ announcement }}</p>
     </div>
   </section>
 </template>
-

@@ -24,6 +24,7 @@ export const ElementsFloatingCartPopup: typeof import("../components/elements/Fl
 export const ElementsInterestCard: typeof import("../components/elements/InterestCard.vue")['default']
 export const ElementsOfferCard: typeof import("../components/elements/OfferCard.vue")['default']
 export const ElementsPersonalizerCard: typeof import("../components/elements/PersonalizerCard.vue")['default']
+export const ElementsProductPhoto: typeof import("../components/elements/ProductPhoto.vue")['default']
 export const NuxtWelcome: typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']
 export const NuxtLayout: typeof import("../node_modules/nuxt/dist/app/components/nuxt-layout")['default']
 export const NuxtErrorBoundary: typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']
@@ -58,6 +59,7 @@ export const LazyElementsFloatingCartPopup: LazyComponent<typeof import("../comp
 export const LazyElementsInterestCard: LazyComponent<typeof import("../components/elements/InterestCard.vue")['default']>
 export const LazyElementsOfferCard: LazyComponent<typeof import("../components/elements/OfferCard.vue")['default']>
 export const LazyElementsPersonalizerCard: LazyComponent<typeof import("../components/elements/PersonalizerCard.vue")['default']>
+export const LazyElementsProductPhoto: LazyComponent<typeof import("../components/elements/ProductPhoto.vue")['default']>
 export const LazyNuxtWelcome: LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']>
 export const LazyNuxtLayout: LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/nuxt-layout")['default']>
 export const LazyNuxtErrorBoundary: LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']>

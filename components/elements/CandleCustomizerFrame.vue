@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import ProductPhoto from './ProductPhoto.vue'
 import type { CandleOption } from '~/store/store'
-import { shapeGroups, candleModels, candleColors, candleImage, formatCandlePrice } from '~/store/candles'
+import { catalogPhoto } from '~/store/catalogPhotos'
+import { christmasColor, hasFixedPhoto, shapeGroups, candleModels, candleColors, candleImage, formatCandlePrice } from '~/store/candles'
 
 type Essence = {
   id: string
@@ -101,7 +103,8 @@ onMounted(() => {
   if (initial) {
     if (shapeGroups.Navideñas.includes(initial)) group.value = 'Navideñas'
     selectedShape.value = initial
-    selectedColor.value = colors.find(color => color.slug === query.color) ?? colors[3]
+    const colorSlug = query.color ?? (group.value === 'Navideñas' ? christmasColor(initial.slug) : undefined)
+    selectedColor.value = colors.find(color => color.slug === colorSlug) ?? colors[3]
   }
   nextTick(alignShape)
   window.addEventListener('resize', updateShapeScroll)
@@ -141,16 +144,19 @@ onBeforeUnmount(() => {
             />
           </div>
           <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-neutral-200">
-            <img
+            <ProductPhoto
               v-if="!imageHasError"
               :src="velachoicen.imageSrc"
-              :alt="`${velachoicen.forma} ${velachoicen.color}`"
-              width="627" height="627"
-              class="h-full w-full object-contain"
+              :alt="hasFixedPhoto(selectedShape.slug) ? velachoicen.forma : velachoicen.forma + ' ' + velachoicen.color"
+              class="h-full w-full"
+              contain
               @error="imageHasError = true"
-            >
+            />
             <p v-else class="px-6 text-center text-sm">No se pudo cargar la imagen. Prueba otro color.</p>
           </div>
+          <p v-if="hasFixedPhoto(selectedShape.slug)" class="mt-2 text-center text-sm">
+            La foto muestra el modelo original. Elegiste el color <strong>{{ selectedColor.name }}</strong>.
+          </p>
         </div>
       </div>
 
@@ -185,7 +191,8 @@ onBeforeUnmount(() => {
               :title="shape.name"
               @click="selectedShape = shape"
             >
-              <img :src="candleImage(shape.slug, 'rosa')" alt="" class="h-12 w-12 rounded-full object-cover" loading="lazy" aria-hidden="true">
+              <ProductPhoto :src="catalogPhoto(shape.slug) || candleImage(shape.slug, 'rosa')" :variant="shape.slug"
+                alt="" class="h-12 w-12 rounded-full" loading="lazy" aria-hidden="true" />
             </button>
           </div>
 
@@ -234,4 +241,3 @@ onBeforeUnmount(() => {
     </div>
   </section>
 </template>
-

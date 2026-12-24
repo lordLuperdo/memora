@@ -487,12 +487,12 @@ const _routes = [
   {
     name: "index",
     path: "/",
-    component: () => import('./index-CLYH8qnu.mjs')
+    component: () => import('./index-BxCBJSrn.mjs')
   },
   {
     name: "veladetail",
     path: "/veladetail",
-    component: () => import('./veladetail-DDQ_-DKZ.mjs')
+    component: () => import('./veladetail-DO_D03rt.mjs')
   }
 ];
 const ROUTE_KEY_PARENTHESES_RE = /(:\w+)\([^)]+\)/g;
@@ -1118,7 +1118,7 @@ const plugin = /* @__PURE__ */ defineNuxtPlugin({
     };
   }
 });
-const LazyIcon = defineAsyncComponent(() => import('./index-Duaa7-Ao.mjs').then((r) => r["default"] || r.default || r));
+const LazyIcon = defineAsyncComponent(() => import('./index-O06N31CU.mjs').then((r) => r["default"] || r.default || r));
 const lazyGlobalComponents = [
   ["Icon", LazyIcon]
 ];

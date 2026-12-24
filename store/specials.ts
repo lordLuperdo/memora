@@ -1,17 +1,17 @@
 import type { CartItem } from './store'
-import { candleImage } from './candles'
+import { catalogPhoto } from './catalogPhotos'
 
 type Product = Omit<CartItem, 'cantidad'> & { categoria: string }
-function product(categoria: string, nombre: string, precio: number, descripcion = '', imagen?: string): Product {
+function product(categoria: string, nombre: string, precio: number, descripcion = ''): Product {
   const id = 'catalogo-' + nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
-  return { id, nombre, precio, descripcion, categoria, imagen }
+  return { id, nombre, precio, descripcion, categoria, imagen: catalogPhoto(id) }
 }
 
 // Referencias de venta directa en el catálogo de Velas.Memora.
 export const specials = [
-  product('Navideñas', 'Set Papá Noel regalos navideño', 65000, 'Con base de cerámica y empaque.', candleImage('gnomo-regalos', 'rojo')),
-  product('Navideñas', 'Set Papá Noel manzana navideño', 75000, 'Con base de cerámica y empaque.', candleImage('papa-noel-manzana', 'verde')),
-  product('Navideñas', 'Set Gnomo tímido navideño', 65000, 'Con base de cerámica y empaque.', candleImage('gnomo-timido', 'rojo')),
+  product('Navideñas', 'Set Papá Noel regalos navideño', 65000, 'Con base de cerámica y empaque.'),
+  product('Navideñas', 'Set Papá Noel manzana navideño', 75000, 'Con base de cerámica y empaque.'),
+  product('Navideñas', 'Set Gnomo tímido navideño', 65000, 'Con base de cerámica y empaque.'),
   product('Bouquets', 'Bouquet primaveral amarillo', 200000, 'Con base de cartón.'),
   product('Bouquets', 'Bouquet canasta floral', 160000, 'Canasta blanca pequeña.'),
   product('Bouquets', 'Bouquet mini floral', 30000, 'Seis flores en canasta de cemento.'),

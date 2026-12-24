@@ -14,6 +14,9 @@ export default defineNuxtConfig({
   },
   css: ['~/components/ui/assets/css/tailwind.css'],
   modules: ['@nuxtjs/tailwindcss', '@nuxt/icon', '@pinia/nuxt'],
+  icon: {
+    clientBundle: { scan: true }
+  },
   nitro: {
     prerender: {
       routes: ['/', '/veladetail']

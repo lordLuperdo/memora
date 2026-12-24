@@ -1,4 +1,4 @@
-import { illustratedCandle } from './illustrations'
+import { catalogPhoto } from './catalogPhotos'
 
 export type CandleModel = {
   name: string
@@ -7,7 +7,7 @@ export type CandleModel = {
   note?: string
 }
 
-// Precios COP del catálogo Memora consultado el 19 de diciembre de 2026.
+// Precios COP del catálogo Memora consultado el 24 de diciembre de 2026.
 // null indica un modelo sin precio publicado; no se aplica un precio inventado.
 export const candleModels: CandleModel[] = [
   {
@@ -151,7 +151,7 @@ export const candleModels: CandleModel[] = [
     "price": 45000
   },
   { name: 'Árbol de Navidad', slug: 'arbol-navidad', price: 12000 },
-  { name: 'Calcetín navideño', slug: 'calcetin-navidad', price: 15000 },
+  { name: 'Calcetín navideño', slug: 'calcetin-navidad', price: 45000 },
   { name: 'Casa pesebre', slug: 'casa-pesebre', price: 40000 },
   {
     "name": "Papá Noel manzana",
@@ -279,9 +279,17 @@ export const candleColors = [
   }
 ]
 
+// Estos modelos solo tienen foto de catálogo, sin variantes por color.
+const fixedPhotoColors: Partial<Record<string, string>> = {
+  'arbol-navidad': 'verde',
+  'calcetin-navidad': 'crema',
+  'casa-pesebre': 'crema'
+}
+export const hasFixedPhoto = (slug: string) => !!fixedPhotoColors[slug]
+export const christmasColor = (slug: string) => fixedPhotoColors[slug] ?? 'rosa'
+
 export const candleImage = (modelSlug: string, colorSlug: string) =>
-  illustratedCandle(modelSlug, candleColors.find(c => c.slug === colorSlug)?.value ?? '#f7d99e') ??
-  `/images/velas/vela${modelSlug}${colorSlug}.png`
+  hasFixedPhoto(modelSlug) ? catalogPhoto(modelSlug) : `/images/velas/vela${modelSlug}${colorSlug}.png`
 
 export const formatCandlePrice = (price: number) =>
   new Intl.NumberFormat('es-CO', {

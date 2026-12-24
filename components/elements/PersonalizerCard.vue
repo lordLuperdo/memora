@@ -1,11 +1,14 @@
 ﻿<script setup lang="ts">
+import ProductPhoto from './ProductPhoto.vue'
+import { catalogPhoto } from '~/store/catalogPhotos'
+
 const steps = ['Color', 'Forma', 'Aroma']
 
 const featuredCandles = [
-  { src: '/images/velas/velacubo-floresrosa.png', alt: 'Vela cubo floral rosa' },
-  { src: '/images/velas/velaarbol-floralverde.png', alt: 'Vela árbol floral verde' },
-  { src: '/images/velas/velacilindro-corazonescrema.png', alt: 'Vela cilindro de corazones crema' },
-  { src: '/images/velas/velaoso-floralazul.png', alt: 'Vela oso floral azul' }
+  { slug: 'cubo-flores', alt: 'Margaritas cúbicas' },
+  { slug: 'arbol-floral', alt: 'Árbol de flor de cerezo' },
+  { slug: 'cilindro-corazones', alt: 'San Valentín corazones' },
+  { slug: 'oso-floral', alt: 'Oso floral con moño' }
 ]
 </script>
 
@@ -15,16 +18,11 @@ const featuredCandles = [
     <div class="mt-3 grid grid-cols-4 gap-2 md:mx-auto md:mt-6 md:max-w-4xl md:gap-4">
       <div
         v-for="candle in featuredCandles"
-        :key="candle.src"
-        class="h-20 overflow-hidden rounded bg-memora-wax md:h-32 lg:h-40"
+        :key="candle.slug"
+        class="aspect-square overflow-hidden rounded bg-memora-wax"
       >
-        <img
-          :src="candle.src"
-          :alt="candle.alt"
-          class="h-full w-full object-cover transition duration-300 hover:scale-105"
-          loading="lazy"
-          decoding="async"
-        >
+        <ProductPhoto :src="catalogPhoto(candle.slug)" :alt="candle.alt" :variant="candle.slug"
+          loading="lazy" class="h-full w-full transition duration-300 hover:scale-105" />
       </div>
     </div>
     <p class="mx-auto mt-3 max-w-[240px] text-center font-bold text-lg leading-relaxed text-white/90 md:mt-6 md:max-w-2xl md:text-xl">

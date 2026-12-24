@@ -18,7 +18,8 @@ export type CartItem = {
 
 export const UseDataEstore = defineStore('memora-cart', {
   state: () => ({
-    carrito: [] as CartItem[]
+    carrito: [] as CartItem[],
+    ultimoAgregado: null as { id: string; momento: number } | null
   }),
 
   getters: {
@@ -31,6 +32,12 @@ export const UseDataEstore = defineStore('memora-cart', {
   actions: {
     agregarAlCarrito(producto: Omit<CartItem, 'cantidad'>, cantidad = 1) {
       const itemExistente = this.carrito.find((item) => item.id === producto.id)
+
+      // Ignore a repeated tap without blocking a different product.
+      const momento = Date.now()
+      if (itemExistente && this.ultimoAgregado?.id === producto.id &&
+          momento - this.ultimoAgregado.momento < 850) return
+      this.ultimoAgregado = { id: producto.id, momento }
 
       if (itemExistente) {
         itemExistente.cantidad += cantidad

@@ -24,6 +24,7 @@ interface _GlobalComponents {
   ElementsInterestCard: typeof import("../../components/elements/InterestCard.vue")['default']
   ElementsOfferCard: typeof import("../../components/elements/OfferCard.vue")['default']
   ElementsPersonalizerCard: typeof import("../../components/elements/PersonalizerCard.vue")['default']
+  ElementsProductPhoto: typeof import("../../components/elements/ProductPhoto.vue")['default']
   NuxtWelcome: typeof import("../../node_modules/nuxt/dist/app/components/welcome.vue")['default']
   NuxtLayout: typeof import("../../node_modules/nuxt/dist/app/components/nuxt-layout")['default']
   NuxtErrorBoundary: typeof import("../../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']
@@ -58,6 +59,7 @@ interface _GlobalComponents {
   LazyElementsInterestCard: LazyComponent<typeof import("../../components/elements/InterestCard.vue")['default']>
   LazyElementsOfferCard: LazyComponent<typeof import("../../components/elements/OfferCard.vue")['default']>
   LazyElementsPersonalizerCard: LazyComponent<typeof import("../../components/elements/PersonalizerCard.vue")['default']>
+  LazyElementsProductPhoto: LazyComponent<typeof import("../../components/elements/ProductPhoto.vue")['default']>
   LazyNuxtWelcome: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/welcome.vue")['default']>
   LazyNuxtLayout: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/nuxt-layout")['default']>
   LazyNuxtErrorBoundary: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']>
